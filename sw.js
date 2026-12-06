@@ -1,5 +1,5 @@
 // Safahat service worker: works offline, refreshes files in the background.
-const CACHE = 'safahat-v3';
+const CACHE = 'safahat-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
