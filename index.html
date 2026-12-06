@@ -870,6 +870,13 @@ let lastPoem = null;
 
 /* which poem is the reader in right now (Latin side)? */
 function poemNow() {
+  // a poem whose title is visible in the upper two thirds of the screen is the one being read
+  const top = barH(), h = window.innerHeight - top;
+  for (const t of document.querySelectorAll('section.poem > h4')) {
+    const y = t.getBoundingClientRect().top;
+    if (y >= top - 4 && y < top + h * 0.66) return t.parentElement.dataset.p;
+    if (y >= top + h) break;
+  }
   const p = currentPos();
   const el = p.id && document.getElementById(p.id);
   if (el) {
